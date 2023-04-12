@@ -1,65 +1,15 @@
-Welcome to the ConversionUtilities wiki!
+**EntityMapperService**
 
-EntityMapperService
+The service handles conversion of an object (clones it actually) to another type, even if _IConvertible _is not implemented.
 
-The service handles conversion of an object (clones it actually) to another type, even if IConvertible is not implemented.
+You may not want database access objects (Entity Framework models, for example) to be directly exposed as an API response to the client, so you create a DTO (data transfer object) whose definition only expose the data access object' properties you want.
 
-`Model.A a = new Model.A()
-                {
-                    Id = Guid.NewGuid(),
-                    Id2 = Guid.NewGuid(),
-                    Prop1 = "Hello",
-                    Bs = new List<Model.B>
-                  {
-                      new Model.B
-                      {
-                           Name = "B1",
-                           C = new Model.C
-                           {
-                                ThingType = Model.ThingType.Hard,
-                                 Label = "C1"
-                           },
-                           As = new List<Model.A>
-                           {
-                              new Model.A
-                              {
-                                   Prop1 = "asdad",
-                                    Bs = new List<Model.B>
-                                    {
-                                        new Model.B
-                                        {
-                                             Name = "B1-2"
-                                        }
-                                    }
-                              }
-                           }
-                      },
-                      new Model.B
-                      {
-                           Name = "B2",
-                           C = new Model.C
-                           {
-                                ThingType = Model.ThingType.Cold,
-                                 Label = "C2"
-                           },
-                           As = new List<Model.A>
-                           {
-                              new Model.A
-                              {
-                                   Prop1 = "67567757",
-                                    Bs = new List<Model.B>
-                                    {
-                                        new Model.B
-                                        {
-                                             Name = "B2-2"
-                                        }
-                                    }
-                              }
-                           }
-                      }
-                  }
-                };
+Converting from DAO to DTO can be a daunting task, with EntityMapperService, not anymore.
 
-EntityMappingService entityMappingService = new EntityMappingService();`
+`EntityMapperService service = new EntityMapperService();`
 
- 
+`DAO.A daoA = new DAO.A { /* Whatever data the object is instanciated with */  };`
+`Dto.A dtoA = service.Clone<Dto.A>(daoA);`
+
+There it is, that simple. The method assumes that property names and types and of the same on both sides.
+
